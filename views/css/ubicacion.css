@@ -1,0 +1,36 @@
+@import url(/views/css/paletacolores.css);
+
+body {
+    background-color: #F1E8D1;
+    /* igual al borde del mapa, color se sacó con gotero */
+    color: --color-text-main;
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-text-main);
+}
+
+a:hover {
+    color: var(--color-text-hover);
+}
+
+#mapa {
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+
+#mapa img {
+    max-width: 100vh;
+}
+
+/*
+referencias
+cómo usar grid
+https://www.joshwcomeau.com/css/interactive-guide-to-grid/
+*/

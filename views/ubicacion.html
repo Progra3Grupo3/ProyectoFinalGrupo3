@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ubicación</title>
+    <link rel="stylesheet" href="css/ubicacion.css">
+    <link rel="stylesheet" href="css/paletacolores.css">
 </head>
 
 <body>
@@ -11,22 +13,56 @@
     <main>
 
         <section id="mapa">
-            <img src="img/mapahotelellluvioso.jpg" alt="">
-            
+            <img src="img/mapahotelellluvioso.jpg" alt="mapa de como llegar al hotel">
+
+        </section>
+
+        <section class="antes-de-venir">
+            <h2>Prepárese antes de venir</h2>
+
+            <h3>Emergencias</h3>
+            <p>Llame al <a href="tel:911">911</a>. En recepción le indicamos cuál es el centro médico más cercano.</p>
+
+            <h3>Parqueo</h3>
+            <p>Contamos con parqueo gratuito para huéspedes, con vigilancia las 24 horas.</p>
+
+            <h3>Señal e internet</h3>
+            <p>La señal celular puede <strong>fallar</strong> en el camino. Descargue las indicaciones antes de salir. Hay wifi en la
+                recepción.</p>
         </section>
 
         <section id="informacion">
-            <h2>Dirección del Hotel</h2>
+            <h2>¿Cómo llegar?</h2>
             <p>Estamos ubicamos justo en el corazón del bosque lluvioso costarrincense, en Sarapiquí de Heredia.</p>
-            
-            <h2>Teléfono</h2>
-            <p>+506 2578-9999</p>
+            <address>
+                <strong>Hotel El Lluvioso</strong><br>
+                Del cruce de Pueblo Lluvia, 3 km al oeste, camino al Río Lluvioso<br>
+                Horquetas, Sarapiquí, Heredia<br>
+                Costa Rica, 41003
+            </address>
+
+            <h2>Contacto</h2>
+            <p id="telefonos">
+                <strong>Teléfonos</strong><br>
+                <a href="tel:+50608121998">+506 0812-1998</a> ó <a href="tel:+50615122026">+506 1512-2026</a><br>
+            </p>
+
+            <p id="correos">
+                <strong>Reservaciones de habitaciones, salas de eventos o entradas al sendero y spa</strong><br>
+                <a href="mailto:reservaciones@ellluvioso.cr">reservaciones@ellluvioso.cr</a> <br>
+                <strong>¿Quiere asociarse?</strong><br>
+                <a href="mailto:ventas@ellluvioso.cr">ventas@ellluvioso.cr</a>
+            </p>
+
         </section>
 
         <section id="horarios">
-            <h2>Horarios de la recepción</h2>
-            <p>Lunes - Viernes: 7:00am - 8:00pm</p>
-            <p>Fin de semana: 9:00am - 5:30pm</p>
+            <h2>Horarios</h2>
+            <ul>
+                <li>Recepción: <time datetime="06:00">6:00 a.m.</time> a <time datetime="21:00">9:00 p.m.</time></li>
+                <li>Check-in: desde las <time datetime="15:00">3:00 p.m.</time></li>
+                <li>Check-out: hasta las <time datetime="11:00">11:00 a.m.</time></li>
+            </ul>
         </section>
 
     </main>
