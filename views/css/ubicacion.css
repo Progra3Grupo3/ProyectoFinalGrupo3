@@ -1,14 +1,24 @@
-@import url(/views/css/paletacolores.css);
+/*se importa la paleta de colores para tener sentido visual en toda la página :) */
+@import url(paletacolores.css);
+
 
 body {
     background-color: #F1E8D1;
     /* igual al borde del mapa, color se sacó con gotero */
-    color: --color-text-main;
+    color: var(--color-text-main);
 }
 
+/*se acomoda mapa arriba y demás info en 3 col */
 main {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    padding: 1.8rem;
+}
+
+/* sections de información col*/
+.infoSection {
+    display: flex;
+    flex-direction: column;
 }
 
 a {
@@ -17,16 +27,47 @@ a {
 }
 
 a:hover {
-    color: var(--color-text-hover);
+    color: var(--color-primary-hover);
+    font-weight: bold;
 }
 
-#mapa {
+/*parte del mapa video*/
+#mapavideo {
     grid-column: 1 / -1;
     grid-row: 1;
+    display: flex;
+    justify-content: center;
+    height: 80%;
 }
 
-#mapa img {
-    max-width: 100vh;
+#videoEspacioZoom
+{
+    
+}
+
+#contenedorMapa {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.584);
+    border-radius: 5px;
+    height:50%;
+}
+#contenedorMapa iframe
+{
+    width:100%;
+    height:100%;
+}
+
+@keyframes zoom {
+    0% {
+        transform: scale(1);
+    }
+
+    58% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(3.8);
+    }
 }
 
 /*
