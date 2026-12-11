@@ -12,8 +12,9 @@
 
     <main>
 
-        <section id="mapavideo">
-            <video src="img/espacio.mp4"></video>        
+        <section id="mapavideoContenedor">
+            <video autoplay muted loop playsinline poster="img/mapahotelellluvioso.jpg" id="videoEspacioZoom"
+                src="img/espacio.mp4"></video>
         </section>
 
         <section class="infoSection" id="antes-de-venir">
@@ -29,10 +30,12 @@
             <p>La señal celular puede <strong>fallar</strong> en el camino. Descargue las indicaciones antes de salir.
                 Hay wifi en la
                 recepción.</p>
+
+
         </section>
 
-        <section class="infoSection" id="informacion">
-            
+        <section class="infoSection" id="sectionDireccion">
+
             <h2>¿Cómo llegar?</h2>
             <p>Estamos ubicamos justo en el corazón del bosque lluvioso costarrincense, en Sarapiquí de Heredia.</p>
             <address>
@@ -42,6 +45,23 @@
                 Costa Rica, 41003
             </address>
 
+            <div id="contenedorMapa">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d864.8485419108982!2d-84.15371763383712!3d10.207682304097919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1ses!2scr!4v1797021567354!5m2!1ses!2scr"
+                    allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+
+        </section>
+
+        <section class="infoSection" id="horarios-contacto">
+
+
+            <h2>Horarios</h2>
+            <ul>
+                <li>Recepción: <time datetime="06:00">6:00 a.m.</time> a <time datetime="21:00">9:00 p.m.</time></li>
+                <li>Check-in: desde las <time datetime="15:00">3:00 p.m.</time></li>
+                <li>Check-out: hasta las <time datetime="11:00">11:00 a.m.</time></li>
+            </ul>
             <h2>Contacto</h2>
             <p id="telefonos">
                 <strong>Teléfonos</strong><br>
@@ -54,20 +74,6 @@
                 <strong>¿Quiere asociarse?</strong><br>
                 <a href="mailto:ventas@ellluvioso.cr">ventas@ellluvioso.cr</a>
             </p>
-
-        </section>
-
-        <section class="infoSection" id="horarios">
-            <div id="contenedorMapa">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d864.8485419108982!2d-84.15371763383712!3d10.207682304097919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1ses!2scr!4v1797021567354!5m2!1ses!2scr"  allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </div>
-            
-            <h2>Horarios</h2>
-            <ul>
-                <li>Recepción: <time datetime="06:00">6:00 a.m.</time> a <time datetime="21:00">9:00 p.m.</time></li>
-                <li>Check-in: desde las <time datetime="15:00">3:00 p.m.</time></li>
-                <li>Check-out: hasta las <time datetime="11:00">11:00 a.m.</time></li>
-            </ul>
         </section>
 
     </main>
