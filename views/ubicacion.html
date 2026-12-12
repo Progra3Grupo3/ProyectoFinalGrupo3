@@ -4,19 +4,116 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ubicación</title>
+
+    <!-- 1. Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <link rel="stylesheet" href="css/ubicacion.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"
+        rel="stylesheet">
+
 
 </head>
 
 <body>
 
-    <main>
+    <main class="grid">
 
         <section id="mapavideoContenedor">
-            <video autoplay muted loop playsinline poster="img/mapahotelellluvioso.jpg" id="videoEspacioZoom"
-                src="img/espacio.mp4"></video>
+            <video autoplay muted playsinline poster="img/mapahotelellluvioso.jpg" id="videoEspacioZoom"
+                src="img/espacio.mp4">
+            </video>
         </section>
 
+
+        <div class="accordion">
+            <details class="accordion-item" name="prepareseSection" open>
+                <summary class="accordion-header">
+                    <h2>Prepárese antes de venir</h2>
+                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none"
+                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m2 5 6 6 6-6" />
+                    </svg>
+                </summary>
+                <div class="accordion-body">
+                    <h3>Emergencias</h3>
+                    <p>Llame al <a href="tel:911">911</a>. En recepción le indicamos cuál es el centro médico más
+                        cercano.</p>
+
+                    <h3>Parqueo</h3>
+                    <p>Contamos con parqueo gratuito para huéspedes, con vigilancia las 24 horas.</p>
+
+                    <h3>Señal e internet</h3>
+                    <p>La señal celular puede <strong>fallar</strong> en el camino. Descargue las indicaciones antes de
+                        salir.
+                        Hay wifi en la
+                        recepción.</p>
+                </div>
+            </details>
+            <details class="accordion-item" name="horarios-contactos">
+                <summary class="accordion-header">
+                    h2>Horarios</h2>
+                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none"
+                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m2 5 6 6 6-6" />
+                    </svg>
+                </summary>
+                <div class="accordion-body">
+                    <ul>
+                        <li>Recepción: <time datetime="06:00">6:00 a.m.</time> a <time datetime="21:00">9:00 p.m.</time>
+                        </li>
+                        <li>Check-in: desde las <time datetime="15:00">3:00 p.m.</time></li>
+                        <li>Check-out: hasta las <time datetime="11:00">11:00 a.m.</time></li>
+                    </ul>
+                    <h2>Contacto</h2>
+                    <p id="telefonos">
+                        <strong>Teléfonos</strong><br>
+                        <a href="tel:+50608121998">+506 0812-1998</a> ó <a href="tel:+50615122026">+506
+                            1512-2026</a><br>
+                    </p>
+
+                    <p id="correos">
+                        <strong>Reservaciones de habitaciones, salas de eventos o entradas al sendero y spa</strong><br>
+                        <a href="mailto:reservaciones@ellluvioso.cr">reservaciones@ellluvioso.cr</a> <br><br>
+                        <strong>¿Quiere asociarse?</strong><br>
+                        <a href="mailto:ventas@ellluvioso.cr">ventas@ellluvioso.cr</a>
+                    </p>
+                </div>
+            </details>
+
+            <details class="accordion-item" name="sectionDireccion">
+                <summary class="accordion-header">
+                    <h2>¿Cómo llegar?</h2>
+                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none"
+                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m2 5 6 6 6-6" />
+                    </svg>
+                </summary>
+                <div class="accordion-body">
+
+                    <p>Estamos ubicamos justo en el corazón del bosque lluvioso costarrincense, en Sarapiquí de Heredia.
+                    </p>
+                    <address>
+                        <strong>Hotel El Lluvioso</strong><br>
+                        Del cruce de Pueblo Lluvia, 3 km al oeste, camino al Río Lluvioso<br>
+                        Horquetas, Sarapiquí, Heredia<br>
+                        Costa Rica, 41003
+                    </address>
+
+                    <div id="contenedorMapa">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d864.8485419108982!2d-84.15371763383712!3d10.207682304097919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1ses!2scr!4v1797021567354!5m2!1ses!2scr"
+                            allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+                </div>
+            </details>
+
+        </div>
+        <!-- 
         <section class="infoSection" id="antes-de-venir">
             <h2>Prepárese antes de venir</h2>
 
@@ -30,29 +127,7 @@
             <p>La señal celular puede <strong>fallar</strong> en el camino. Descargue las indicaciones antes de salir.
                 Hay wifi en la
                 recepción.</p>
-
-
         </section>
-
-        <section class="infoSection" id="sectionDireccion">
-
-            <h2>¿Cómo llegar?</h2>
-            <p>Estamos ubicamos justo en el corazón del bosque lluvioso costarrincense, en Sarapiquí de Heredia.</p>
-            <address>
-                <strong>Hotel El Lluvioso</strong><br>
-                Del cruce de Pueblo Lluvia, 3 km al oeste, camino al Río Lluvioso<br>
-                Horquetas, Sarapiquí, Heredia<br>
-                Costa Rica, 41003
-            </address>
-
-            <div id="contenedorMapa">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d864.8485419108982!2d-84.15371763383712!3d10.207682304097919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1ses!2scr!4v1797021567354!5m2!1ses!2scr"
-                    allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </div>
-
-        </section>
-
         <section class="infoSection" id="horarios-contacto">
 
 
@@ -75,9 +150,34 @@
                 <a href="mailto:ventas@ellluvioso.cr">ventas@ellluvioso.cr</a>
             </p>
         </section>
+ 
+        <section class="infoSection" id="sectionDireccion">
+
+
+            <p>Estamos ubicamos justo en el corazón del bosque lluvioso costarrincense, en Sarapiquí de Heredia.</p>
+            <address>
+                <strong>Hotel El Lluvioso</strong><br>
+                Del cruce de Pueblo Lluvia, 3 km al oeste, camino al Río Lluvioso<br>
+                Horquetas, Sarapiquí, Heredia<br>
+                Costa Rica, 41003
+            </address>
+
+            <div id="contenedorMapa">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d864.8485419108982!2d-84.15371763383712!3d10.207682304097919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1ses!2scr!4v1797021567354!5m2!1ses!2scr"
+                    allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+
+        </section>
+-->
+
 
     </main>
 
+    <script type="module"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="ubicacion.js"></script>
 
 </body>
 
