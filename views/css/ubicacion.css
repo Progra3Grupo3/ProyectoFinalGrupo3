@@ -1,0 +1,51 @@
+/*se importa la paleta de colores para tener sentido visual en toda la página :) */
+@import url(paletacolores.css);
+
+
+body {
+    background-color: #F1E8D1;
+    /* igual al borde del mapa, color se sacó con gotero */
+    color: var(--color-text-main);
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Lato', sans-serif;
+}
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: #111; 
+    letter-spacing: 0.5px;
+}
+address strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-style: normal;
+}
+/*se acomoda mapa arriba y demás info en 3 col */
+main {
+    padding:0;
+    margin: 0;
+    background-color: var(--color-bg-main);
+}
+
+p {
+    margin: 0 0 1rem 0;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-text-main);
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+    font-weight: bold;
+}
