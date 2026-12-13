@@ -52,10 +52,9 @@ nav a:hover {
 
 /* Portada principal */
 .portada {
-    background-image: url("../img/bosque.jpg");
+    background-color: #426b50;
     background-size: cover;
     background-position: center;
-    background-color: #426b50;
     min-height: 450px;
     display: flex;
     flex-direction: column;
@@ -77,24 +76,103 @@ nav a:hover {
 }
 
 /* Botones del hotel */
-.boton-hotel {
-    background-color: #426b50;
-    color: white;
-    padding: 12px 25px;
-    border-radius: 5px;
-    text-decoration: none;
-    display: inline-block;
+.btn.boton-hotel{
+background-color: 233e32;
+color: white;
+padding: 12px 25px;
+border-radius: 8px;
+text-decoration: none;
+display: inline-block;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s;
 }
 
-.boton-hotel:hover {
+/* Efecto con el mouse */
+.btn.boton-hotel:hover{
+background-color: #56815d;
+color: white;
+transform: scale(1.05);
+}
+
+/* Efecto al presionar */
+.btn.boton-hotel:active{
+transform: scale(0.95);
+}
+
+/* Boton reserva */
+.portada .btn.boton-hotel{
+    background-color: rgb(223, 243, 201);
+    color: #233e32;
+}
+
+/* Efecto al boton reserva */
+.portada .btn.boton-hotel :hover{
+    background-color: #b9df98;
+    color: #233e32;
+}
+
+/* Botones en las tarjetas */
+
+.tarjeta a.btn.boton-hotel{
     background-color: #233e32;
     color: white;
+    border: 1px solid #233e32;
+    border-radius: 8px;
+    padding: 12px 25px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: bold;
+    transition: 0.3s;
 }
+
+/* Efecto pasar mouse*/
+.tarjeta a.btn.boton-hotel:hover{
+background-color: #56815d;
+color: white;
+transform: scale(1.05);
+}
+
+/* Efecto al presionar */
+.tarjeta a.btn.boton-hotel:active{
+    transform: scale(0,95);
+}
+
+/* Contenedor fondo del hotrl */
+.fondo-hotel{
+position: relative;
+overflow: hidden;
+}
+
+/* Video del fondo */
+.video-fondo{
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+} 
+
+/* Contenido sobre el video */
+.contenido-hotel{
+position: relative;
+background-color: rgba(0, 0, 0, 0,65);
+}
+
+
+.contenido-hotel
 
 /* Descripción del hotel */
 .descripcion {
     padding-top: 50px;
     padding-bottom: 50px;
+}
+
+.tarjeta-descripcion {
+background-color: rgba(255, 255, 255, 0.55);       
+border-radius: 15px;
+padding: 30px;
 }
 
 .descripcion h2 {
@@ -103,6 +181,7 @@ nav a:hover {
 }
 
 .descripcion p {
+    color: #333333;
     font-size: 17px;
     line-height: 1.6;
 }
@@ -120,7 +199,7 @@ nav a:hover {
 }
 
 .opciones h2 {
-    color: #233e32;
+    color: white;
     margin-bottom: 30px;
 }
 
@@ -184,3 +263,44 @@ footer p {
         width: 100%;
     }
 }
+/*
+El logo de Hotel El Lluvioso transmite una identidad fresca, orgánica y de naturaleza (posiblemente bosque nuboso o montaña), combinando un verde lima pastel con negro puro.
+ 
+Sin embargo, el verde lima muy claro del logo (#D9F8B8) tiene bajo contraste sobre fondo blanco para textos o botones de reserva. Para que la web sea moderna, transmita confianza al pagar y mantenga la esencia del logotipo, la clave está en derivar tonos profundos del mismo matiz verde y usar el color del logo como acento suave o fondo de tarjetas.
+ 
+Paleta de Colores Recomendada
+Rol en la Web	Color	Código HEX	Uso sugerido
+Primario (Marca y Botones CTA)	Verde Bosque Profundo	#1E3F20	Botones principales ("Reservar ahora", "Buscar fechas"), barra de navegación, encabezados importantes.
+Secundario (Acento del Logo)	Verde Lima Pastel	#D9F8B8	Fondos de secciones destacadas, etiquetas de "Disponible", badges de ofertas, resalte en el calendario.
+Acento de Conversión / Hover	Verde Musgo Vibrante	#3E7B38	Estado hover de botones, iconos de amenidades, fechas seleccionadas en el datepicker.
+Fondo Principal	Blanco Nube / Marfil	#F9FBF8	Fondo general de la página (un blanco con un subtono verde imperceptible que cansa menos la vista que el #FFFFFF).
+Superficies / Tarjetas	Blanco Puro / Verde Niebla	#FFFFFF / #EFF5EC	Tarjetas de habitaciones, contenedor del motor de reservas flotante y resumen de pago.
+Texto Principal	Carbón Suave (del logo)	#121712	Títulos y párrafos (más elegante y menos agresivo que el negro puro #000000, manteniendo armonía con el venado).
+Texto Secundario y Bordes	Gris Salvia	#5C6B5D / #D6E0D7	Descripciones cortas, bordes de inputs del formulario de reserva y líneas divisoras.
+ 
+Estados del Sistema de Reservas (UI Semántica)
+Para el calendario de disponibilidad y el flujo de pago, mantén coherencia visual sin romper la armonía natural:
+ 
+Fecha disponible: Fondo #EFF5EC con texto #1E3F20.
+Fecha seleccionada (Check-in / Check-out): Fondo #1E3F20 con texto #FFFFFF, y rango intermedio en #D9F8B8.
+Fecha ocupada / No disponible: Fondo #F2F3F2 con texto tachado #9AA39B.
+Alerta / Últimas habitaciones: Terracota cálido #C85A32 (contrasta de forma orgánica con los verdes sin verse como un error agresivo).
+Variables CSS listas para usar
+Si vas a implementar esto directo en el código (Tailwind o CSS nativo):
+ 
+CSS
+ 
+Plain Text*/
+:root {
+    --color-primary: #1E3F20;
+    --color-primary-hover: #3E7B38;
+    --color-brand-accent: #D9F8B8;
+    --color-bg-main: #F9FBF8;
+    --color-bg-card: #FFFFFF;
+    --color-bg-subtle: #EFF5EC;
+    --color-text-main: #121712;
+    --color-text-muted: #5C6B5D;
+    --color-border: #D6E0D7;
+    --color-alert: #C85A32;
+}
+
