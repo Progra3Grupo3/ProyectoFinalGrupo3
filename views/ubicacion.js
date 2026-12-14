@@ -1,4 +1,4 @@
-import { Tooltip, Toast, Popover } from 'bootstrap'
+/*acordeón de bootstrap según docs*/
 
 const accordion = document.getElementById('accordionExpandCollapse')
 const toggleBtn = document.getElementById('btnAccordionToggleAll')
@@ -24,3 +24,22 @@ if (accordion && toggleBtn) {
     toggleBtn.textContent = expand ? 'Collapse all' : 'Expand all'
   })
 }
+
+//PARTE DEL VIDEO PARA QUE SE MUEVA CON EL SCROLL (scrubbing)
+const seccion = document.getElementById("mapavideoContenedor");
+const video = document.getElementById("videoEspacioZoom");
+
+video.addEventListener("loadedmetadata", () => {
+  console.log("Duración:", video.duration);
+});
+
+window.addEventListener("scroll", () => {
+  const recorrido = seccion.offsetHeight - window.innerHeight;
+  const progreso = Math.min(1, Math.max(0, -seccion.getBoundingClientRect().top / recorrido));
+
+  console.log("progreso:", progreso.toFixed(2));
+
+  if (video.duration) {
+    video.currentTime = progreso * video.duration;
+  }
+});
