@@ -38,11 +38,16 @@ Plain Text*/
     --color-border: #D6E0D7;
     --color-alert: #C85A32;
 }
-
+/*títulos*/
+h1,
+h2,
+h3,
+h5 {
+    font-family: 'Playfair Display', serif; }
 /* Estilos generales de la página */
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: 'Lato', sans-serif;
     background-color: #f8f6ef;
     color:var(--color-text-main);
 }
