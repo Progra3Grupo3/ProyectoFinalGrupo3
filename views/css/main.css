@@ -49,12 +49,12 @@ body {
     margin: 0;
     font-family: 'Lato', sans-serif;
     background-color: #f8f6ef;
-    color: #333333;
+    color:var(--color-text-main);
 }
 
 /* Encabezado */
 header {
-    background-color: #233e32;
+    background-color: var(--color-primary);
     color: white;
     padding: 20px;
     text-align: center;
@@ -87,18 +87,18 @@ nav ul {
 }
 
 nav a {
-    color: white;
+    color: var(--color-bg-subtle);
     text-decoration: none;
     font-size: 16px;
 }
 
 nav a:hover {
-    color: #c8d5b9;
+    color: var(--color-brand-accent);
 }
 
 /* Portada principal */
 .portada {
-    background-color: #426b50;
+    background-color: var(--color-primary-hover);
     background-size: cover;
     background-position: center;
     min-height: 450px;
@@ -114,17 +114,19 @@ nav a:hover {
 .portada h1 {
     font-size: 40px;
     margin-bottom: 15px;
+    color: var(--color-bg-subtle);
 }
 
 .portada p {
     font-size: 20px;
     margin-bottom: 25px;
+    color: var(--color-bg-subtle);
 }
 
 /* Botones del hotel */
 .btn.boton-hotel{
-background-color: 233e32;
-color: white;
+background-color: var(--color-text-muted);
+color: var(--color-bg-main);
 padding: 12px 25px;
 border-radius: 8px;
 text-decoration: none;
@@ -136,28 +138,28 @@ transition: 0.3s;
 
 /* Efecto con el mouse */
 .btn.boton-hotel:hover{
-background-color: #56815d;
+background-color: var(--color-primary-hover);
 color: white;
 transform: scale(1.05);
 }
 
 /* Boton reserva */
 .portada .btn.boton-hotel{
-    background-color: rgb(223, 243, 201);
-    color: #233e32;
+    background-color: var(--color-text-muted);
+    color: var(--color-bg-subtle);
 }
 
 /* Efecto al boton reserva */
 .portada .btn.boton-hotel :hover{
-    background-color: #b9df98;
-    color: #233e32;
+    background-color: var(--color-primary);
+    color: var(--color-bg-subtle);
 }
 
 /* Botones en las tarjetas */
 .tarjeta a.btn.boton-hotel{
-    background-color: #233e32;
-    color: white;
-    border: 1px solid #233e32;
+    background-color: var(--color-text-muted);
+    color: var(--color-bg-subtle);
+    border: 1px solid var(--color-text-muted);
     border-radius: 8px;
     padding: 12px 25px;
     text-decoration: none;
@@ -168,7 +170,7 @@ transform: scale(1.05);
 
 /* Efecto pasar mouse*/
 .tarjeta a.btn.boton-hotel:hover{
-background-color: #56815d;
+background-color: var(--color-primary);
 color: white;
 transform: scale(1.05);
 }
@@ -210,12 +212,12 @@ padding: 30px;
 }
 
 .descripcion h2 {
-    color: #233e32;
+    color: var(--color-text-main);
     margin-bottom: 20px;
 }
 
 .descripcion p {
-    color: #333333;
+    color: var(--color-text-main);
     font-size: 17px;
     line-height: 1.6;
 }
@@ -233,7 +235,7 @@ padding: 30px;
 }
 
 .opciones h2 {
-    color: white;
+    color: color var(--color-brand-accent);
     margin-bottom: 30px;
 }
 
@@ -246,8 +248,8 @@ padding: 30px;
 }
 
 .tarjeta {
-    background-color: rgb(223, 243, 201);
-    border: 1px solid #dddddd;
+    background-color: var(--color-border);
+    border: 1px solid var(--color-primary);
     border-radius: 10px;
     padding: 25px;
     width: 300px;
@@ -255,7 +257,7 @@ padding: 30px;
 }
 
 .tarjeta h3 {
-    color: #233e32;
+    color: color var(--color-text-main);
     font-size: 23px;
     margin-bottom: 15px;
 }
@@ -266,14 +268,18 @@ padding: 30px;
 
 /* Pie de página */
 footer {
-    background-color: #233e32;
-    color: white;
+    background-color: var(--color-primary);
+    color: var(--color-bg-subtle);
     text-align: center;
     padding: 20px;
 }
 
 footer p {
     margin: 5px;
+    color: var(--color-bg-subtle);
+}
+footer img{
+    margin-bottom: 15px;
 }
 
 /* Adaptación para celulares */
