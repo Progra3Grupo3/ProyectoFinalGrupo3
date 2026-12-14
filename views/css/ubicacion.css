@@ -19,8 +19,7 @@ main {
 }
 
 /*textos*/
-main
-h1,
+main h1,
 h2,
 h3 {
     font-family: 'Playfair Display', serif;
@@ -76,5 +75,25 @@ a:hover {
     object-fit: cover;
 }
 
+/*animación de fade in*/
+/*tarjetas aparecen invisibles*/
+.infoSection {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .8s ease, transform .8s ease;
+}
 
-/* BOOTSTRAP*/
+/*luego ya se le quita el opacity con una transición*/
+.infoSection.aparecerse {
+    opacity: 1;
+    transform: none;
+}
+
+/* retraso de animación entre tarjetas */
+.infoSection:nth-child(2) {
+    transition-delay: .15s;
+}
+
+.infoSection:nth-child(3) {
+    transition-delay: .3s;
+}

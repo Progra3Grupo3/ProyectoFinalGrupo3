@@ -43,3 +43,10 @@ window.addEventListener("scroll", () => {
     video.currentTime = progreso * video.duration;
   }
 });
+
+//ANIMACIÓN DE FADE IN DE LAS TARJETAS
+const tarjetitas = document.getElementsByClassName(".infoSection");
+
+tarjetitas.addEventListener("scroll", ()=> {
+  tarjetitas.classList.add("aparecerse")
+})
