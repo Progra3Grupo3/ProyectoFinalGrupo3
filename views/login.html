@@ -3,44 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />  
-    <link rel="stylesheet" href="./css/login.css">
+    <title>Proyecto Final Progra 3</title>
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
 </head>
-
 <body>
-    <header>
-        
-            <nav>
-                 <img src="./img/logo_elLluvioso.png" alt="Logo del Hotel el Lluviso">
-
+        <header>
+ 
+                <div class="nombre-hotel">
+                    <h1>Hotel El lluvioso</h1>
+ 
+                </div>
+ 
+        <nav>
                 <ul>
-                    <li> <a href="./index.html">Inicio</a> </li>
-                    <li> <a href="./login.html">Login</a> </li>
-
+ 
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="servicios.html"></a>Servicios</li>
+                        <li><a href="habitaciones.html"></a>Habitaciones</li>
+                        <li><a href="reservas.html"></a>Reservas</li>
+                        <li><a href="ubicacion.html"></a>Ubicacion</li>
+                        <li><a href="login.html"></a>Login</li>
+ 
                 </ul>
-            </nav>
-        
-    </header>
+        </nav>
+       
+        </header>
+ 
+<main class="container">
 
-    <main class="container ">
+        <h2 class="text-center fw-bold mb-3" style="color: var(--color-primary);">Login</h2>
 
-        <h1 class="mt-2 text-center">Login</h1><br>
-        <form action="../controllers/login.php" method="post" class="mx-auto p-3">
+        <h4 class="text-center" style="color: var(--color-text-main);">Bienvenido al Hotel el Lluvioso</h4>
+        <p class="text-center mb-4" style="color: var(--color-text-muted);">Ingrese sus credenciales para continuar</p>
+
+
+        <div class="row justify-content-center">
+        <div class="col-12 col-md-6 col-lg-4">
+        <div class="card shadow-lg rounded-4" style="background-color: var(--color-bg-card); border-color: var(--color-border);">
+        <div class="card-body">
+        <form id="formLogin" action="../controllers/login.php" method="post" class="mx-auto" novalidate>
             <input type="hidden" name="action" value="animar">
 
             <div class="mb-3">
                 <label for="username" class="form-label">Username:</label>
+
+                <div class="input-group">
+                <span class="input-group-text">
+                <i class="fas fa-user"></i>
+                </span>
+
                 <input type="text" class="form-control" id="username" name="user" required placeholder="Enter your username">
+            </div>
             </div>
 
             <div class="mb-3">
                 <label for="password" class="form-label">Password:</label>
+
+                <div class="input-group">
+                <span class="input-group-text">
+                <i class="fas fa-lock"></i>
+                </span>
+
                 <input type="password" class="form-control" id="password" name="clave" required placeholder="Enter your password">
+
+                <button type="button" class="btn btn-outline-secondary"
+                id = "mostrarPassword">
+                <i class = "fas fa-eye"
+                id = "iconoPassword"></i>
+                </button>
+
+            </div>
             </div>
 
             <div class="mb-3">
                 <label for="rol" class="form-label">Rol:</label>
+
+                <div class="input-group">
+                <span class="input-group-text">
+                <i class="fas fa-users"></i>
+                </span>
 
                 <select class="form-select" name="rol" id="rol"  required>
 
@@ -49,17 +93,188 @@
                     <option value="cliente">Cliente</option>
 
                 </select>
-                
+            </div>
             </div>
 
-            <div class="d-grid col-7 mx-auto mb-3">
-                <input type="submit" value="Login" class="btn btn-primary">
+
+            <div class="form-check mb-3 mt-3 d-flex justify-content-center gap-2">
+            <input type="checkbox"
+            class="form-check-input"
+            id="recordarUsuario">
+
+            <label class="form-check-label"
+            for="recordarUsuario"> Recordar usuario
+            </label>
             </div>
+
+
+            <div class="d-grid mb-3">
+                <button type="submit" value="Login" class="btn boton-hotel" style="background-color: var(--color-primary);">
+
+                <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </div>
+
+
+            <div id="mensajeLogin" class="alert d-none mt-3"></div>
+
 
         </form>
 
-    </main>
-    
-</body>
+        </div>
+        </div>
+        </div>
+        </div>
 
+        <div class="modal fade" id="exitoso" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow">
+        <div class="modal-body text-center p-4">
+        <h1 style="color: var(--color-primary-hover);">
+        <i class="fas fa-check-circle";></i>
+        <h2 style="color: var(--color-primary);">¡Inicio de sesión exitoso!</h2>
+        <p style="color: var(--color-text-muted);"">Bienvenido al Hotel el Lluvioso</p>
+        <a href="../controllers/redireccion.php"
+        class="btn boton-hotel" style="--bs-btn-bg: var(--color-primary);">Aceptar</a>
+        </div>
+        </div>
+        </div>
+        </div>
+
+
+    </main>
+
+         <script>
+
+            document.getElementById("username").addEventListener("focus", function() {
+            this.style.borderColor = "#3e7b38";
+            this.style.boxShadow = "0 0 5px #3e7b38";
+            return true; } ) ;
+
+            document.getElementById("username").addEventListener("blur", function() {
+            this.style.borderColor = "";
+            this.style.boxShadow = "";
+            return true; } ) ;
+
+             document.getElementById("password").addEventListener("focus", function() {
+            this.style.borderColor = "#3e7b38";
+            this.style.boxShadow = "0 0 5px #3e7b38";
+            return true; } ) ;
+
+            document.getElementById("password").addEventListener("blur", function() {
+            this.style.borderColor = "";
+            this.style.boxShadow = "";
+            return true; } ) ;
+
+             document.getElementById("rol").addEventListener("focus", function() {
+            this.style.borderColor = "#3e7b38";
+            this.style.boxShadow = "0 0 5px #3e7b38";
+            return true; } ) ;
+
+            document.getElementById("rol").addEventListener("blur", function() {
+            this.style.borderColor = "";
+            this.style.boxShadow = "";
+            return true; } ) ;
+
+
+
+
+
+            document.getElementById("mostrarPassword").addEventListener("click", function() {
+            let password = document.getElementById("password");
+            let icono = document.getElementById("iconoPassword");
+            if (password.type === "password") {
+            password.type = "text";
+            icono.className = "fas fa-eye-slash";
+            } else {
+            password.type = "password";
+            icono.className = "fas fa-eye"; }
+            return true; });
+
+        
+
+
+            let parametros = new URLSearchParams(window.location.search);
+            if (parametros.get("error") === "1") {
+            window.history.replaceState(null, "", window.location.pathname)
+            let mensaje = document.getElementById("mensajeLogin");
+            mensaje.className = "alert alert-danger mt-3";
+            mensaje.innerText = "Usuario, contraseña o rol incorrectos";
+
+
+            setTimeout(function() {
+            mensaje.className = "";
+            mensaje.innerText = ""; }
+            ,3500); }
+
+
+
+            let usuarioGuardado = localStorage.getItem("usuario");
+            if (usuarioGuardado !== null) {
+            document.getElementById("username").value = usuarioGuardado;
+            document.getElementById("recordarUsuario").checked = true; }
+
+
+            document.getElementById("formLogin").addEventListener("submit", function(event) {
+            event.preventDefault();
+            let usuario = document.getElementById("username").value;
+            let clave = document.getElementById("password").value;
+            let rol = document.getElementById("rol").value;
+            if (usuario.trim() === "" || clave.trim() === "" || rol === "") {
+            
+            let mensaje = document.getElementById("mensajeLogin");
+            mensaje.className = "alert alert-danger mt-3";
+            mensaje.innerText = "Debe completar todos los campos";
+
+
+
+            } else {
+
+
+            if (document.getElementById("recordarUsuario").checked) {
+            localStorage.setItem("usuario", usuario);
+            } else {
+            localStorage.removeItem("usuario"); }
+
+
+
+
+            alert("Formulario enviado correctamente");
+            this.submit();
+            }
+            return true ;
+            });
+            </script>
+ 
+<footer>
+ 
+    <div class = container>
+       
+    <div class = "d-flex flex-wrap justify-content-center allign-items-center gap-4">
+    <img src="./img/lluvioso con leyenda 2.png" alt="Logo del Hotel" width = "90" class = "rounded-3">
+   
+        </div>
+        <h5 style="color: #dff3c9;">
+            Hotel El Lluvioso | Costa Rica
+        </h5>
+        <p>Un refugio entre montañas, rodeado de naturaleza  y tranquilidad</p>
+        <p style="font-size: 13px; color: #c8d5b9;">
+            Proyecto Final G3 - Progra III
+        </p>
+        </div>
+        </div>
+        </div>
+ 
+</footer>
+    
+    <!-- JavaScript de Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script> if (window.location.hash === "#exitoso") { 
+    let modal = new bootstrap.Modal(document.getElementById("exitoso")); modal.show(); } </script>
+ 
+</body>
+</html>
+ 
+       
+</body>
 </html>
