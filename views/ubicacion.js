@@ -25,7 +25,7 @@ if (accordion && toggleBtn) {
   })
 }
 
-//PARTE DEL VIDEO PARA QUE SE MUEVA CON EL SCROLL (scrubbing)
+//PARTE DEL VIDEO PARA QUE SE MUEVA CON EL SCROLL (scrubbing) referencia: https://codepen.io/wisearts/pen/ExZGrbZ
 const seccion = document.getElementById("mapavideoContenedor");
 const video = document.getElementById("videoEspacioZoom");
 
