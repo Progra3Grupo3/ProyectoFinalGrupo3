@@ -1,0 +1,278 @@
+@import url(paletacolores.css);
+
+/* Mantener estilo de enlaces y fuente del index.html */
+nav a.activo {
+    color: #c8d5b9;
+    font-weight: bold;
+    border-bottom: 2px solid #c8d5b9;
+    padding-bottom: 4px;
+}
+
+.boton-hotel,
+.boton-hotel:hover {
+    color: #FFFFFF;
+}
+
+.titulo-elegante,
+.modal-title,
+.portada-habitaciones h1,
+.titulo-habitacion,
+.subtitulo-seccion {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: 0.5px;
+}
+
+/* Portada interna */
+.portada-habitaciones {
+    background-image: linear-gradient(rgba(30, 63, 32, 0.74), rgba(30, 63, 32, 0.74)), url("../img/habitaciones/Vista_desde_el_balcón.jpg");
+    background-size: cover;
+    background-position: center;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.portada-habitaciones h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.portada-habitaciones p {
+    font-size: 18px;
+    color: var(--color-brand-accent);
+    margin: 0;
+}
+
+/* Carrusel Principal de Bootstrap */
+.carrusel-destacado {
+    border: 2px solid var(--color-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(30, 63, 32, 0.12);
+}
+
+.img-carrusel-principal {
+    height: 420px;
+    object-fit: cover;
+}
+
+.caption-carrusel {
+    background: rgba(30, 63, 32, 0.85);
+    border: 1px solid var(--color-brand-accent);
+    border-radius: 12px;
+    padding: 12px 20px;
+}
+
+.caption-carrusel h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--color-brand-accent);
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+/* Barra de filtros y simulador */
+.barra-herramientas {
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 18px 22px;
+}
+
+.btn-filtro {
+    background-color: var(--color-bg-card);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    padding: 7px 18px;
+    margin: 4px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-filtro:hover,
+.btn-filtro.active {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+}
+
+.caja-noches {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--color-bg-card);
+    padding: 8px 16px;
+    border-radius: 25px;
+    border: 1px solid var(--color-border);
+    color: var(--color-primary);
+}
+
+.caja-noches input {
+    width: 65px;
+    text-align: center;
+    border: 1px solid var(--color-primary);
+    border-radius: 6px;
+    font-weight: bold;
+    color: var(--color-primary);
+    background-color: var(--color-bg-subtle);
+}
+
+/* Tarjetas dentro del Grid Bootstrap (col-md-4) */
+.card-habitacion {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(30, 63, 32, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-habitacion:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(30, 63, 32, 0.18);
+}
+
+.img-habitacion {
+    height: 220px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.badge-estado {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 20px;
+    z-index: 2;
+}
+
+.badge-estado.disponible {
+    background-color: var(--color-brand-accent);
+    color: var(--color-primary);
+}
+
+.badge-estado.alerta {
+    background-color: var(--color-alert);
+    color: #FFFFFF;
+}
+
+.titulo-habitacion {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.chips-especificaciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.chip-spec {
+    background-color: var(--color-bg-subtle);
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+}
+
+.texto-desc {
+    color: var(--color-text-muted);
+    font-size: 14.5px;
+    line-height: 1.5;
+}
+
+.lista-detalles {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    font-size: 14px;
+    color: var(--color-text-main);
+}
+
+.lista-detalles li {
+    margin-bottom: 5px;
+}
+
+.precio {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.total-estadia {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary-hover);
+    margin-top: 2px;
+}
+
+.btn-galeria {
+    background-color: var(--color-bg-subtle);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-galeria:hover {
+    background-color: var(--color-brand-accent);
+    color: var(--color-primary);
+}
+
+/* Modal de Galería con colores Verde Bosque y Marfil */
+.modal-galeria-custom .modal-content {
+    background-color: var(--color-bg-main);
+    border: 2px solid var(--color-primary);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.modal-galeria-custom .modal-header {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--color-brand-accent);
+    padding: 16px 24px;
+}
+
+.modal-galeria-custom .modal-title {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--color-brand-accent);
+}
+
+.modal-galeria-custom .btn-close {
+    filter: invert(1);
+}
+
+.modal-galeria-custom .modal-body {
+    background-color: var(--color-bg-subtle);
+    padding: 16px;
+}
+
+.img-modal {
+    height: 440px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    .img-carrusel-principal,
+    .img-modal {
+        height: 250px;
+    }
+}
