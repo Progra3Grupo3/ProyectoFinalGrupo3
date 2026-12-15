@@ -7,15 +7,15 @@ exit(); }
 
 switch ($_SESSION['rol']) {
 
-case "administrador":
+case "Administrador":
 header("Location: ../views/dashboardAdmin.php");
 exit();
 
-case "operario":
+case "Operario":
 header("Location: ../views/dashboardOperario.php");
 exit();
 
-case "cliente":
+case "Cliente":
 header("Location: ../views/dashboardCliente.php");
 exit();
 

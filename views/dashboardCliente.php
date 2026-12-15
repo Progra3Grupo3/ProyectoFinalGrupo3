@@ -1,21 +1,14 @@
 <?php
-/* ===== SESIÓN (descomentar cuando el login esté listo) =====
+/* ===== SESIÓN (descomentar cuando el login esté listo) ===== */
 session_start();
 
 // Solo el Cliente puede ver este dashboard
-if (!isset($_SESSION['nombre'], $_SESSION['rol']) || $_SESSION['rol'] !== 'Cliente') {
+if (!isset($_SESSION['username'], $_SESSION['rol']) || $_SESSION['rol'] !== 'Cliente') {
     header('Location: login.html');
     exit;
 }
 
-$nombre = htmlspecialchars($_SESSION['nombre'], ENT_QUOTES, 'UTF-8');
-$rol    = htmlspecialchars($_SESSION['rol'], ENT_QUOTES, 'UTF-8');
-*/
 
-// ===== MODO DE PRUEBA: usuario falso mientras no existe el login =====
-// Borrar estas dos líneas al activar la sesión de arriba
-$nombre = 'Ana Vargas';
-$rol    = 'Cliente';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -50,7 +43,7 @@ $rol    = 'Cliente';
                 <li><a href="habitaciones.html">Habitaciones</a></li>
                 <li><a href="reservas.html">Reservas</a></li>
                 <li><a href="ubicacion.html">Ubicacion</a></li>
-                <li><a href="login.html">Login</a></li>
+                <li><a href="../controllers/logout.php">Cerrar Sesión</a></li>
 
             </ul>
         </nav>
@@ -65,12 +58,12 @@ $rol    = 'Cliente';
             <!-- Bienvenida -->
             <div class="bienvenida mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
                 <div>
-                    <h2>¡Bienvenido, <?= $nombre ?>!</h2>
+                    <h2>¡Bienvenido, <?= $_SESSION['username'] ?>!</h2>
                     <p class="mb-0">
                         Reserva <strong>LLU-2026-0457</strong>
                     </p>
                 </div>
-                <span><?= $rol ?></span>
+                <span><?= $_SESSION['rol'] ?></span>
             </div>
 
             <div class="row g-4">
