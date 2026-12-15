@@ -25,7 +25,7 @@ if (accordion && toggleBtn) {
   })
 }
 
-//PARTE DEL VIDEO PARA QUE SE MUEVA CON EL SCROLL (scrubbing)
+//PARTE DEL VIDEO PARA QUE SE MUEVA CON EL SCROLL (scrubbing) referencia: https://codepen.io/wisearts/pen/ExZGrbZ
 const seccion = document.getElementById("mapavideoContenedor");
 const video = document.getElementById("videoEspacioZoom");
 
@@ -45,8 +45,21 @@ window.addEventListener("scroll", () => {
 });
 
 //ANIMACIÓN DE FADE IN DE LAS TARJETAS
-const tarjetitas = document.getElementsByClassName(".infoSection");
+const tarjetitas = document.querySelectorAll(".infoSection");
 
-tarjetitas.addEventListener("scroll", ()=> {
-  tarjetitas.classList.add("aparecerse")
-})
+function revelarTarjetas() {
+  const alturaVentana = window.innerHeight;
+
+  tarjetitas.forEach((tarjeta) => {
+    const posicion = tarjeta.getBoundingClientRect().top;
+
+    // Si el borde superior de la tarjeta está dentro de la ventana (con un margen)
+    if (posicion < alturaVentana - 100) {
+      tarjeta.classList.add("aparecerse");
+    }
+  });
+}
+
+// Escuchamos el scroll y ejecutamos al cargar la página
+window.addEventListener("scroll", revelarTarjetas);
+window.addEventListener("load", revelarTarjetas);

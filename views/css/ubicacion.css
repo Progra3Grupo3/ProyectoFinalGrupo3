@@ -58,6 +58,8 @@ a:hover {
 
 /* video del espacio al hotel hecho con google flow */
 #mapavideoContenedor {
+    height: 300vh;
+    /*altura para que de tiempo de reproducir video*/
     width: 100%;
 }
 
@@ -96,4 +98,12 @@ a:hover {
 
 .infoSection:nth-child(3) {
     transition-delay: .3s;
+}
+
+
+/*tablets pa' bajo*/
+@media (max-width: 768px) {
+    #mapavideoContenedor {
+        height: 200vh;
+    }
 }
