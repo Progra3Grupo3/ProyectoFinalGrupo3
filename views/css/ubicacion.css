@@ -1,7 +1,9 @@
 /*se importa la paleta de colores para tener sentido visual en toda la página :) */
 @import url(paletacolores.css);
 
-
+/*
+Referencia para efecto de las cards: https://codepen.io/Mohish-Padave/pen/OPNOVbZ
+*/
 body {
     background-color: var(--color-bg-main);
     /* igual al borde del mapa, color se sacó con gotero */
@@ -59,9 +61,17 @@ a:hover {
 
 /* video del espacio al hotel hecho con google flow */
 #mapavideoContenedor {
-    height: 300vh;
+    min-height: 350vh;
     /*altura para que de tiempo de reproducir video*/
     width: 100%;
+}
+
+@media (max-width: 789px) {
+    #mapavideoContenedor {
+        height: 1000vh;
+        /*altura para que de tiempo de reproducir video*/
+        width: 100%;
+    }
 }
 
 #contenedorfijovideo {
@@ -78,39 +88,82 @@ a:hover {
     object-fit: cover;
 }
 
-/*animación de fade in*/
-/*tarjetas aparecen invisibles*/
-.infoSection {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity .8s ease, transform .8s ease;
+
+/*FOMRULARIO STYLES*/
+/* glow hover*/
+.infoSection .card {
+    background-color: color-mix(in srgb, var(--color-brand-accent) 85%, transparent);
+    position: relative;
+    transition: transform .3s ease, box-shadow .3s ease;
 }
 
-/*luego ya se le quita el opacity con una transición*/
-.infoSection.aparecerse {
+.infoSection .card:hover {
+    transform: translateY(-4px);
+}
+
+.infoSection .card:hover::before {
     opacity: 1;
-    transform: none;
 }
 
-/* retraso de animación entre tarjetas */
-.infoSection:nth-child(2) {
-    transition-delay: .15s;
+/*focus de los input del formulario*/
+#formContacto .form-control:focus,
+#formContacto .form-select:focus {
+    border-color: var(--color-primary-hover);
+    background-color: var(--color-bg-card);
+    box-shadow:
+        0 0 0 1px rgba(62, 123, 56, 0.55),
+        0 0 0 0.25rem rgba(62, 123, 56, 0.25),
+        0 0 14px rgba(62, 123, 56, 0.35);
+    outline: 0;
 }
 
-.infoSection:nth-child(3) {
-    transition-delay: .3s;
+/* form btn */
+#formContacto .btn-primary:focus,
+#formContacto .btn-primary:focus-visible {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-hover);
+    box-shadow:
+        0 0 0 0.25rem rgba(62, 123, 56, 0.35),
+        0 0 14px rgba(62, 123, 56, 0.35);
 }
 
-/*FORMULARIO STYLES*/
+#formContacto .btn-primary {
+    background-color: var(--color-bg-main);
+    color: var(--color-text-main);
+    border-color: var(--color-bg-main);
+}
 
-#formularioSection
-{
-    
+#formContacto .btn-primary:hover {
+    color: var(--color-bg-main);
+    background-color: var(--color-primary-hover);
 }
 
 /*tablets pa' bajo*/
 @media (max-width: 768px) {
     #mapavideoContenedor {
-        height: 200vh;
+        min-height: 200vh;
+    }
+}
+
+@media (min-width: 992px) and (min-height: 700px) {
+    #efectoTarjetas {
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    #efectoTarjetas .infoSection {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: fit-content;
+        margin-block: auto;
+    }
+
+    #efectoTarjetas .card {
+        max-height: 85vh;
+        overflow-y: auto;
     }
 }
