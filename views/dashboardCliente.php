@@ -1,8 +1,8 @@
 <?php
-/* ===== SESIÓN (descomentar cuando el login esté listo) ===== */
+
 session_start();
 
-// Solo el Cliente puede ver este dashboard
+// Solo el cliente puede ver este dashboard
 if (!isset($_SESSION['username'], $_SESSION['rol']) || $_SESSION['rol'] !== 'Cliente') {
     header('Location: login.html');
     exit;
@@ -41,7 +41,6 @@ if (!isset($_SESSION['username'], $_SESSION['rol']) || $_SESSION['rol'] !== 'Cli
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="servicios.html">Servicios</a></li>
                 <li><a href="habitaciones.html">Habitaciones</a></li>
-                <li><a href="reservas.html">Reservas</a></li>
                 <li><a href="ubicacion.html">Ubicacion</a></li>
                 <li><a href="../controllers/logout.php">Cerrar Sesión</a></li>
 
