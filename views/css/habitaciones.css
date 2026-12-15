@@ -1,13 +1,6 @@
 @import url(paletacolores.css);
 
 /* Mantener estilo de enlaces y fuente del index.html */
-nav a.activo {
-    color: #c8d5b9;
-    font-weight: bold;
-    border-bottom: 2px solid #c8d5b9;
-    padding-bottom: 4px;
-}
-
 .boton-hotel,
 .boton-hotel:hover {
     color: #FFFFFF;
