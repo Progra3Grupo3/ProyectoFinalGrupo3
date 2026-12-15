@@ -21,7 +21,8 @@ main {
 /*textos*/
 main h1,
 h2,
-h3 {
+h3,
+label {
     font-family: 'Playfair Display', serif;
     font-weight: 900;
     color: var(--color-text-main);
@@ -100,6 +101,12 @@ a:hover {
     transition-delay: .3s;
 }
 
+/*FORMULARIO STYLES*/
+
+#formularioSection
+{
+    
+}
 
 /*tablets pa' bajo*/
 @media (max-width: 768px) {
