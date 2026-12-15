@@ -305,3 +305,28 @@ footer img{
 }
 
 
+/* Contenedor general del dashboard */
+main.dashboard {
+    background-color: var(--color-bg-main);
+    padding: 40px 0 60px;
+    min-height: 10%;
+}
+
+/* Tarjeta de bienvenida */
+.bienvenida {
+    background-color: var(--color-primary);
+    color: var(--color-bg-subtle);
+    border-radius: 15px;
+    padding: 30px 30px;
+}
+
+.bienvenida span {
+    font-weight: bold;
+    color: var(--color-brand-accent);
+}
+
+.kpi-etiqueta {
+    color: var(--color-text-muted);
+    font-size: medium;
+    font-weight: bold;
+}
