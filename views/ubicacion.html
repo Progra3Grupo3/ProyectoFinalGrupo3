@@ -34,12 +34,11 @@
         <nav>
             <ul>
 
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="servicios.html">Servicios</a></li>
-                    <li><a href="habitaciones.html">Habitaciones</a></li>
-                    <li><a href="reservas.html">Reservas</a></li>
-                    <li><a href="ubicacion.html" class="activo">Ubicacion</a></li>
-                    <li><a href="../controllers/Login.php" >Login</a></li>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="habitaciones.html">Habitaciones</a></li>
+                <li><a href="ubicacion.html" class="activo">Ubicacion</a></li>
+                <li><a href="../controllers/Login.php">Login</a></li>
 
             </ul>
         </nav>
@@ -49,11 +48,12 @@
     <main class="grid">
 
         <section id="mapavideoContenedor">
+            <!-- contenedor donde está el video -->
             <div id="contenedorfijovideo">
                 <video preload="auto" muted playsinline id="videoEspacioZoom" src="img/espacio.mp4">
                 </video>
             </div>
-
+            <!-- tarjetas de la información -->
             <div class="row g-3 mx-1 opacity-75 pb-4">
                 <section class="infoSection col-12 col-md-6 col-lg" id="antes-de-venir">
                     <div class="card">
@@ -135,11 +135,42 @@
                     </div>
                 </section>
 
+                <!-- formulario -->
+                <section id="formularioSection" class="infoSection">
+                    <div class="mb-3">
+                        <label for="inputNombre" class="form-label">Nombre</label>
+                        <input type="email" class="form-control" id="inputNombre" placeholder="María Antonieta Tudor">
+
+                    </div>
+                    <div class="mb-3">
+                        <label for="inputCorreo" class="form-label">Correo</label>
+                        <input type="email" class="form-control" id="inputCorreo" placeholder="mantonieta@tudors.eu">
+                    </div>
+                    <div class="mb-3">
+                        <select class="form-select" aria-label="botón de asunto">
+                            <option selected>Seleccione el asunto</option>
+                            <option value="1">Habitaciones</option>
+                            <option value="2">Salas de eventos</option>
+                            <option value="3">Otro</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="inputMensaje" class="form-label">Escriba su mensaje aquí</label>
+                        <textarea class="form-control" id="inputMensaje" rows="3"
+                            placeholder="Hola, quiero hacer una consulta..."></textarea>
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary mb-3">Enviar</button>
+                    </div>
+                </section>
 
 
             </div>
 
+
         </section>
+
+
 
 
     </main>
@@ -170,7 +201,7 @@
         integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
         crossorigin="anonymous"></script>
 
-    <script src="ubicacion.js"></script>
+    <script src="js/ubicacion.js"></script>
 
 </body>
 
