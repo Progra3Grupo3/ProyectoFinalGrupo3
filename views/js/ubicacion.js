@@ -1,12 +1,13 @@
-
 //PARTE DEL VIDEO PARA QUE SE MUEVA CON EL SCROLL (scrubbing) referencia: https://codepen.io/wisearts/pen/ExZGrbZ
 const seccion = document.getElementById("mapavideoContenedor");
 const video = document.getElementById("videoEspacioZoom");
 
+//listener para que cargue la data y vea la duración
 video.addEventListener("loadedmetadata", () => {
   console.log("Duración:", video.duration);
 });
-
+//listener para evento scroll del mouse, le resta el alto de la sección a el alto de la pantalla, luego se calcula el ".top" para ver donde está el borde de la pantalla y va en negativo para que al bajar el borde se salga. De ultimo se divide por el recorrido, saliendo un número de 0 a 1 donde 0 es el principio, 0.5 la mitad y 1 el final del video. math.max y min evita que se pase de esos límites, al final solo mueve el video saltando a los segundos calculadors
+//Calcula qué porcentaje de la sección ha bajado y muestra ese mismo porcentaje del video.
 window.addEventListener("scroll", () => {
   const recorrido = seccion.offsetHeight - window.innerHeight;
   const progreso = Math.min(1, Math.max(0, -seccion.getBoundingClientRect().top / recorrido));
@@ -114,7 +115,7 @@ const tarjetas = [
 
 // GENERAR LAS TARJETAS
 const contenedor = document.getElementById("efectoTarjetas");
-
+//map agarra cada elementos y le da la forma de tarjeta
 contenedor.innerHTML = tarjetas.map(t => `
   <section class="infoSection col-12 col-lg-5" id="${t.id}">
     <div class="card">
@@ -123,25 +124,26 @@ contenedor.innerHTML = tarjetas.map(t => `
   </section>`).join("");
 
 // EFECTO DE APILADO
-gsap.registerPlugin(ScrollTrigger);
-
+gsap.registerPlugin(ScrollTrigger); //activa herramienta que conecta animaciones de scroll
+//gsap.matchMedia().add(...) significa que se ejecuta solo si se cumple las medidas de la pantalla
 gsap.matchMedia().add("(min-width: 992px) and (min-height: 700px)", () => {
-  const cartas = gsap.utils.toArray("#efectoTarjetas .infoSection");
+  const cartas = gsap.utils.toArray("#efectoTarjetas .infoSection"); //gsap.utils.toArray(...) junta las tarjetas en una lista.
 
-  // Empiezan fuera de la pantalla, sin ocultarlas
+  // gsap.set(cartas.slice(1), ...) manda todas menos la primera abajo, fuera de la pantalla.
   gsap.set(cartas.slice(1), { y: () => window.innerHeight });
 
-  const tl = gsap.timeline({
+  const tl = gsap.timeline({ //trigger y start: "top top": empieza cuando la parte de arriba de la caja toca la parte de arriba de la pantalla.
     scrollTrigger: {
       trigger: contenedor,
       start: "top top",
-      end: "+=" + (cartas.length - 1) * 800,
-      scrub: 1,
-      pin: true,
-      invalidateOnRefresh: true
+      end: "+=" + (cartas.length - 1) * 800,//end: dura 800 píxeles por cada cambio. Con 4 tarjetas hay 3 cambios, o sea 2400
+      scrub: 1,//scrub: 1: sigue el scroll con un retrasito dde 1s
+      pin: true,//in: true: la caja se queda clavada
+      invalidateOnRefresh: true //invalidateOnRefresh: si cambia el tamaño de la ventana, vuelve a calcular
     }
   });
 
+  //(cartas[i]) se encoge y desaparece, y la nueva (carta) sube a su lugar (y: 0).
   cartas.slice(1).forEach((carta, i) => {
     tl.to(cartas[i], { scale: 0.92, autoAlpha: 0, duration: 1 }, i)
       .to(carta, { y: 0, duration: 1 }, i);
